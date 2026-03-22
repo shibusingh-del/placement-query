@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Placement Related Queries — Airtribe</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e2a;
+    --border: #252a38;
+    --accent: #f0c060;
+    --accent2: #5eead4;
+    --accent3: #f87171;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --green: #4ade80;
+    --blue: #60a5fa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  .topnav {
+    padding: 18px 40px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    background: rgba(13,15,20,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+  .topnav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .topnav span { opacity: 0.4; }
+
+  /* HERO */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(240,192,96,0.12);
+    border: 1px solid rgba(240,192,96,0.3);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .hero-tag::before { content: '✦'; font-size: 10px; }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 5px; }
+  .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border); }
+
+  /* CONTENTS */
+  .toc {
+    max-width: 780px;
+    margin: 0 auto 60px;
+    padding: 0 40px;
+  }
+  .toc-inner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+  }
+  .toc-list li a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    transition: color 0.2s;
+  }
+  .toc-list li a:hover { color: var(--accent); }
+  .toc-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--accent);
+    font-size: 13px;
+    min-width: 20px;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    opacity: 0.7;
+    min-width: 28px;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  p { color: #c5c8d4; margin-bottom: 16px; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 28px 0;
+    position: relative;
+  }
+  .callout-key {
+    background: rgba(240,192,96,0.07);
+    border: 1px solid rgba(240,192,96,0.2);
+    border-left: 3px solid var(--accent);
+  }
+  .callout-tip {
+    background: rgba(94,234,212,0.07);
+    border: 1px solid rgba(94,234,212,0.2);
+    border-left: 3px solid var(--accent2);
+  }
+  .callout-warn {
+    background: rgba(248,113,113,0.07);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-left: 3px solid var(--accent3);
+  }
+  .callout-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .callout-key .callout-label { color: var(--accent); }
+  .callout-tip .callout-label { color: var(--accent2); }
+  .callout-warn .callout-label { color: var(--accent3); }
+  .callout p { color: #b0b4c0; margin: 0; font-size: 15px; line-height: 1.65; }
+
+  /* ELIGIBILITY FLOW */
+  .elig-flow { margin: 28px 0; }
+  .elig-criteria { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .elig-crit {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+    user-select: none;
+  }
+  .elig-crit:hover { border-color: rgba(240,192,96,0.4); background: rgba(240,192,96,0.04); }
+  .elig-crit.done { border-color: rgba(74,222,128,0.35); background: rgba(74,222,128,0.06); }
+  .elig-crit.done .elig-check { background: var(--green); border-color: var(--green); }
+  .elig-crit.done .elig-check::after { opacity: 1; }
+
+  .elig-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s;
+  }
+  .elig-check::after { content: '✓'; color: #0d0f14; font-size: 12px; font-weight: 700; opacity: 0; transition: opacity 0.2s; }
+
+  .elig-crit-text strong { color: var(--text); display: block; font-size: 15px; }
+  .elig-crit-text span { color: var(--muted); font-size: 13px; }
+
+  .elig-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-top: 4px;
+    animation: fadeSlideUp 0.35s ease;
+  }
+  .elig-status-mid {
+    background: rgba(94,234,212,0.07);
+    border: 1px solid rgba(94,234,212,0.25);
+  }
+  .elig-status-full {
+    background: rgba(240,192,96,0.08);
+    border: 1px solid rgba(240,192,96,0.3);
+  }
+  .elig-status-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .elig-status-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--text); }
+  .elig-status-mid .elig-status-title { color: var(--accent2); }
+  .elig-status-full .elig-status-title { color: var(--accent); }
+  .elig-status-sub { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* JOURNEY INTERACTIVE */
+  .journey-wrap {
+    margin: 28px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .journey-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+  .journey-tab {
+    flex: 1;
+    padding: 18px 20px 0;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    border-right: 1px solid var(--border);
+  }
+  .journey-tab:last-child { border-right: none; }
+  .journey-tab:hover { background: rgba(240,192,96,0.03); }
+  .journey-tab.active { background: rgba(240,192,96,0.05); }
+  .jtab-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    transition: color 0.2s;
+  }
+  .journey-tab.active .jtab-num { color: var(--accent); }
+  .jtab-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.3;
+    transition: color 0.2s;
+  }
+  .journey-tab.active .jtab-label { color: var(--text); }
+  .jtab-line {
+    height: 2px;
+    background: transparent;
+    transition: background 0.2s;
+    margin: 0 -20px;
+  }
+  .journey-tab.active .jtab-line { background: var(--accent); }
+
+  .journey-panel {
+    display: none;
+    padding: 28px 32px;
+    gap: 20px;
+    align-items: flex-start;
+    animation: fadeSlideUp 0.3s ease;
+  }
+  .journey-panel.active { display: flex; }
+  .jp-icon { font-size: 32px; flex-shrink: 0; margin-top: 2px; }
+  .jp-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .jp-desc { font-size: 15px; color: #9ca3af; line-height: 1.65; margin-bottom: 18px; }
+  .jp-next {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.2s;
+  }
+  .jp-next:hover { opacity: 0.7; }
+  @media(max-width: 600px) {
+    .journey-tabs { flex-direction: column; }
+    .journey-tab { border-right: none; border-bottom: 1px solid var(--border); padding: 14px 20px 0; }
+    .jtab-line { margin: 0 -20px; }
+  }
+
+  /* SERVICES CARDS */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 28px 0;
+  }
+  @media(max-width: 600px) { .services-grid { grid-template-columns: 1fr; } .toc-list { grid-template-columns: 1fr; } }
+
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, var(--card-glow, rgba(240,192,96,0.08)), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-card:hover { border-color: rgba(240,192,96,0.35); transform: translateY(-2px); }
+  .service-card.active { border-color: var(--accent); }
+  .service-icon { font-size: 26px; margin-bottom: 12px; }
+  .service-name { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .service-short { font-size: 13px; color: var(--muted); }
+  .service-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.6;
+  }
+  .service-card.active .service-detail { max-height: 120px; padding-top: 12px; }
+
+  /* DURING vs AFTER */
+  .compare-tabs {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 28px 0;
+  }
+  .tab-buttons {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 14px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(240,192,96,0.04); }
+  .tab-content { display: none; padding: 28px; }
+  .tab-content.active { display: block; }
+  .tab-content h4 { font-size: 16px; font-weight: 600; margin-bottom: 14px; color: var(--text); }
+  .tab-content ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .tab-content ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.55;
+  }
+  .tab-content ul li::before { content: '→'; color: var(--accent2); flex-shrink: 0; margin-top: 1px; }
+
+  /* TECH OPPS */
+  .opps-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin: 28px 0;
+  }
+  .opps-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .opps-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(94,234,212,0.12);
+    border: 1px solid rgba(94,234,212,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .opps-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+  .opps-sub { font-size: 13px; color: var(--muted); }
+  .channels-list { display: flex; flex-direction: column; gap: 10px; }
+  .channel-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .channel-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .badge-live { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-wa { background: rgba(94,234,212,0.15); color: var(--accent2); }
+
+  /* QUIZ */
+  .quiz-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    margin: 32px 0;
+  }
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .quiz-header h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+  .quiz-progress { font-size: 13px; color: var(--muted); }
+  .quiz-q { font-size: 16px; font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .quiz-opt {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .quiz-opt.correct { border-color: var(--green); background: rgba(74,222,128,0.1); color: var(--green); }
+  .quiz-opt.wrong { border-color: var(--accent3); background: rgba(248,113,113,0.1); color: var(--accent3); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    font-size: 14px;
+    min-height: 20px;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .quiz-next {
+    background: var(--accent);
+    color: #0d0f14;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+    transition: opacity 0.2s;
+  }
+  .quiz-next:hover { opacity: 0.85; }
+  .quiz-result { text-align: center; padding: 20px 0; }
+  .quiz-score {
+    font-family: 'Fraunces', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .quiz-result p { color: var(--muted); font-size: 15px; }
+  .quiz-restart {
+    margin-top: 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .quiz-restart:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 60px 0; }
+
+  /* FOOTER */
+  .footer {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 40px 60px;
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* PROGRESS BAR */
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+    z-index: 200;
+    transition: width 0.1s;
+    box-shadow: 0 0 8px rgba(240,192,96,0.6);
+  }
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="progress"></div>
+
+<nav class="topnav">
+  <a href="#">Airtribe</a>
+  <span>/</span>
+  <span>Career Assistance</span>
+  <span>/</span>
+  <span style="color: var(--text);">Placement Related Queries</span>
+</nav>
+
+<header class="hero">
+  <div class="hero-tag">Career Assistance Guide</div>
+  <h1>Placement<br/><em>Related Queries</em></h1>
+  <p class="hero-sub">Everything you need to know about when it starts, how to be eligible, what happens, and how to make the most of your placement support.</p>
+  <div class="hero-meta">
+    <span>📖 ~5 min read</span>
+    <div class="dot"></div>
+    <span>5 sections</span>
+    <div class="dot"></div>
+    <span>Interactive quiz included</span>
+  </div>
+</header>
+
+<div class="toc">
+  <div class="toc-inner">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#when"><span class="toc-num">I.</span> When Does It Start?</a></li>
+      <li><a href="#eligibility"><span class="toc-num">II.</span> Eligibility Criteria</a></li>
+      <li><a href="#services"><span class="toc-num">III.</span> What's Included?</a></li>
+      <li><a href="#timing"><span class="toc-num">IV.</span> During vs. After Course</a></li>
+      <li><a href="#opps"><span class="toc-num">V.</span> Tech Opportunities</a></li>
+      <li><a href="#quiz"><span class="toc-num">VI.</span> Quick Check</a></li>
+    </ul>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- SECTION I -->
+  <section class="section" id="when">
+    <div class="section-label">
+      <span class="section-num">I</span>
+      <div class="section-line"></div>
+    </div>
+    <h2>When Does It Start?</h2>
+    <p>Career assistance at Airtribe isn't a day-one promise — it's a milestone you unlock. Placement support kicks in <strong>after you've completed the full course</strong> and submitted your final Capstone Project.</p>
+    <p>Think of it this way: the Capstone is your first real showcase of everything you've built. Companies want to see proven ability, not just enrollment. Your project is the proof.</p>
+
+    <div class="callout callout-key">
+      <div class="callout-label">Key Insight</div>
+      <p><strong>Career assistance begins after you've upskilled — once you've completed the course and cleared your Capstone.</strong> The focus first is on making you genuinely job-ready. When you've built the skills, the placement support follows naturally.</p>
+    </div>
+
+    <p>Your journey to career assistance is built on one simple idea: <strong>upskill first, then we help you land.</strong> Click each step to explore:</p>
+
+    <div class="journey-wrap">
+      <!-- Step indicators -->
+      <div class="journey-tabs">
+        <div class="journey-tab active" id="jtab1" onclick="selectStep(1)">
+          <div class="jtab-num">01</div>
+          <div class="jtab-label">Complete the Course</div>
+          <div class="jtab-line"></div>
+        </div>
+        <div class="journey-tab" id="jtab2" onclick="selectStep(2)">
+          <div class="jtab-num">02</div>
+          <div class="jtab-label">Build Capstone</div>
+          <div class="jtab-line"></div>
+        </div>
+        <div class="journey-tab" id="jtab3" onclick="selectStep(3)">
+          <div class="jtab-num">03</div>
+          <div class="jtab-label">Career Assistance</div>
+          <div class="jtab-line"></div>
+        </div>
+      </div>
+
+      <!-- Detail panels -->
+      <div class="journey-panel active" id="jpanel1">
+        <div class="jp-icon">📚</div>
+        <div class="jp-body">
+          <div class="jp-title">Complete the Course</div>
+          <div class="jp-desc">This is where it all begins. Show up, engage, and do the work — that's what sets you apart. To be eligible for the Capstone (and eventually career assistance), you need to maintain <strong>90%+ attendance</strong> and submit <strong>all assignments and projects</strong> throughout the course.</div>
+          <div class="jp-next" onclick="selectStep(2)">Next: Build Capstone →</div>
+        </div>
+      </div>
+      <div class="journey-panel" id="jpanel2">
+        <div class="jp-icon">🏗️</div>
+        <div class="jp-body">
+          <div class="jp-title">Build & Submit Your Capstone</div>
+          <div class="jp-desc">The Capstone is your final, end-to-end project — built from everything you've learned. It's your proof of skill. Submit it, give it your best, and aim for <strong>70%+</strong>. That score is the key threshold that determines your career assistance eligibility.</div>
+          <div class="jp-next" onclick="selectStep(3)">Next: Career Assistance →</div>
+        </div>
+      </div>
+      <div class="journey-panel" id="jpanel3">
+        <div class="jp-icon">✦</div>
+        <div class="jp-body">
+          <div class="jp-title">Career Assistance Begins</div>
+          <div class="jp-desc">Once you've upskilled and cleared your Capstone with 70%+, the full placement support kicks in — <strong>resume optimization, LinkedIn profile review, and mock interviews</strong>. No fixed date, no waiting. It starts when you're ready.</div>
+          <div class="jp-next" style="color: var(--green); cursor:default;">🎉 You're placement-ready</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION II -->
+  <section class="section" id="eligibility">
+    <div class="section-label">
+      <span class="section-num">II</span>
+      <div class="section-line"></div>
+    </div>
+    <h2>Eligibility Criteria</h2>
+    <p>There are three things that determine your eligibility. Select each one you've completed and watch your status update.</p>
+
+    <div class="elig-flow">
+      <ul class="elig-criteria">
+        <li class="elig-crit" id="ec1" onclick="tickElig(1)">
+          <div class="elig-check"></div>
+          <div class="elig-crit-text">
+            <strong>90%+ Attendance</strong>
+            <span>Maintained throughout the course</span>
+          </div>
+        </li>
+        <li class="elig-crit" id="ec2" onclick="tickElig(2)">
+          <div class="elig-check"></div>
+          <div class="elig-crit-text">
+            <strong>All Assignments & Projects Submitted</strong>
+            <span>Every assignment and project across the course</span>
+          </div>
+        </li>
+        <li class="elig-crit" id="ec3" onclick="tickElig(3)">
+          <div class="elig-check"></div>
+          <div class="elig-crit-text">
+            <strong>Capstone Project — 70%+ Score</strong>
+            <span>Submitted and scored above the threshold</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="elig-status" id="eligStatus0" style="display:none;"></div>
+
+      <div class="elig-status elig-status-mid" id="eligStatus1" style="display:none;">
+        <div class="elig-status-icon">🎓</div>
+        <div>
+          <div class="elig-status-title">Eligible for the Capstone Project</div>
+          <div class="elig-status-sub">You've put in the work through the course. Now it's time to build your final project and clear the last threshold.</div>
+        </div>
+      </div>
+
+      <div class="elig-status elig-status-full" id="eligStatus2" style="display:none;">
+        <div class="elig-status-icon">🎉</div>
+        <div>
+          <div class="elig-status-title">Career Assistance Unlocked!</div>
+          <div class="elig-status-sub">You've cleared all criteria — resume optimization, LinkedIn review, and mock interviews are now yours.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-tip">
+      <div class="callout-label">Pro Tip</div>
+      <p>Don't wait until the end to track your attendance. Check your progress regularly throughout the course — catching a dip early is much easier than scrambling at the end.</p>
+    </div>
+  </section>
+
+  <!-- SECTION III -->
+  <section class="section" id="services">
+    <div class="section-label">
+      <span class="section-num">III</span>
+      <div class="section-line"></div>
+    </div>
+    <h2>What's Included in Career Assistance?</h2>
+    <p>Career assistance is a structured, three-part process. It's not just "we'll help you apply" — each step builds on the last to make you genuinely competitive in the job market.</p>
+    <p>Click each service to learn more:</p>
+
+    <div class="services-grid">
+      <div class="service-card" onclick="toggleService(this)" style="--card-glow: rgba(240,192,96,0.1);">
+        <div class="service-icon">📄</div>
+        <div class="service-name">Resume Optimization</div>
+        <div class="service-short">First step · Get noticed</div>
+        <div class="service-detail">Your resume gets a complete review and rewrite. We focus on impact-driven language, ATS compatibility, and presenting your experience and projects in the most compelling way possible.</div>
+      </div>
+      <div class="service-card" onclick="toggleService(this)" style="--card-glow: rgba(96,165,250,0.1);">
+        <div class="service-icon">💼</div>
+        <div class="service-name">LinkedIn Optimization</div>
+        <div class="service-short">Second step · Get found</div>
+        <div class="service-detail">Recruiters search LinkedIn first. We optimize your headline, summary, skills, and project section so you show up for the right searches and get inbound interest.</div>
+      </div>
+      <div class="service-card" onclick="toggleService(this)" style="--card-glow: rgba(94,234,212,0.1);">
+        <div class="service-icon">🎯</div>
+        <div class="service-name">Mock Interviews</div>
+        <div class="service-short">Third step · Get hired</div>
+        <div class="service-detail">Structured mock interviews with real feedback. We simulate the actual interview process — technical rounds, HR rounds — so you walk in confident, not nervous.</div>
+      </div>
+      <div class="service-card" onclick="toggleService(this)" style="--card-glow: rgba(168,85,247,0.1);">
+        <div class="service-icon">🧑‍💻</div>
+        <div class="service-name">1:1 Mentor Sessions</div>
+        <div class="service-short">Available anytime · Book directly</div>
+        <div class="service-detail">Even during the course, you can book 1:1 sessions with mentors to get personalised resume feedback or interview coaching — you don't have to wait till the end.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-label">Key Insight</div>
+      <p>The sequence matters: <strong>Resume → LinkedIn → Mock Interviews</strong>. Each step makes the next one more effective. Don't skip ahead.</p>
+    </div>
+  </section>
+
+  <!-- SECTION IV -->
+  <section class="section" id="timing">
+    <div class="section-label">
+      <span class="section-num">IV</span>
+      <div class="section-line"></div>
+    </div>
+    <h2>During the Course vs. After</h2>
+    <p>Career assistance is primarily an end-of-course service — but that doesn't mean you're on your own if an opportunity comes up while you're still learning. Here's exactly what's available at each stage:</p>
+
+    <div class="compare-tabs">
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTab(this, 'during')">📚 During the Course</button>
+        <button class="tab-btn" onclick="switchTab(this, 'after')">🎓 After the Course</button>
+      </div>
+      <div class="tab-content active" id="tab-during">
+        <h4>Support available while you're learning</h4>
+        <ul>
+          <li>If you're shortlisted for an interview, reach out to your Program Manager — they'll help you prep with a mock interview</li>
+          <li>Book 1:1 mentor sessions at any time for personalised resume feedback</li>
+          <li>Access tech opportunity postings in the #tech-opportunities channel and WhatsApp groups</li>
+          <li>Live cohort job alerts — partner companies looking to hire in bulk share their openings directly with active cohorts</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="tab-after">
+        <h4>Full career assistance unlocked after course completion</h4>
+        <ul>
+          <li>Complete resume review and optimization by career experts</li>
+          <li>LinkedIn profile overhaul — headline, summary, projects, skills</li>
+          <li>Structured mock interviews with detailed feedback and coaching</li>
+          <li>Continued access to job postings via tech opportunities channels</li>
+          <li>Program Manager support for any offer letter or joining queries</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-tip">
+      <div class="callout-label">Tip from your PM</div>
+      <p>Don't hesitate to ping your Program Manager the moment you get shortlisted for anything — even if it's early in the course. We'd rather prep you with two days notice than zero.</p>
+    </div>
+  </section>
+
+  <section class="section" id="opps">
+    <div class="section-label">
+      <span class="section-num">V</span>
+      <div class="section-line"></div>
+    </div>
+    <h2>Tech Opportunities Channel</h2>
+    <p>One of the most common questions: <em>"What kind of jobs do you post, and where?"</em> Here's the full picture.</p>
+
+    <div class="opps-card">
+      <div class="opps-header">
+        <div class="opps-icon">🔗</div>
+        <div>
+          <div class="opps-title">Where We Post Jobs</div>
+          <div class="opps-sub">Same opportunities posted across both channels for all live cohorts</div>
+        </div>
+      </div>
+      <div class="channels-list">
+        <div class="channel-item">
+          <span>#tech-opportunities</span>
+          <span class="channel-badge badge-live">Slack</span>
+          <span style="color:var(--muted); font-size:13px; margin-left: auto;">All live cohorts</span>
+        </div>
+        <div class="channel-item">
+          <span>Cohort WhatsApp Groups</span>
+          <span class="channel-badge badge-wa">WhatsApp</span>
+          <span style="color:var(--muted); font-size:13px; margin-left: auto;">All live cohorts</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-label">What kind of companies?</div>
+      <p>These are <strong>Airtribe partner companies</strong> — organizations tied up with us specifically to hire from our learner community in bulk. These aren't generic job board listings. They come to us because they trust the quality of our learners.</p>
+    </div>
+
+    <p>Job postings are shared with <strong>all live cohorts</strong> — so keep an eye on your channels and act quickly when something relevant comes up.</p>
+
+    <div class="callout callout-tip">
+      <div class="callout-label">Keep an eye on your channels</div>
+      <p>Stay active in your cohort channels — opportunities land there first, and companies are often looking to fill roles quickly.</p>
+    </div>
+  </section>
+
+  <!-- SECTION VI - QUIZ -->
+  <section class="section" id="quiz">
+    <div class="section-label">
+      <span class="section-num">VI</span>
+      <div class="section-line"></div>
+    </div>
+    <h2>Quick Check</h2>
+    <p>Let's see how much you've absorbed. Five quick questions — no pressure.</p>
+
+    <div class="quiz-wrap">
+      <div class="quiz-header">
+        <h3>Article Recap</h3>
+        <span class="quiz-progress" id="qProgress">1 of 5</span>
+      </div>
+      <div id="quizBody">
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-options" id="quizOpts"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Next Question →</button>
+      </div>
+      <div id="quizResult" class="quiz-result" style="display:none;">
+        <div class="quiz-score" id="quizScore"></div>
+        <p id="quizResultMsg"></p>
+        <button class="quiz-restart" onclick="restartQuiz()">↩ Try Again</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Airtribe Career Assistance Guide</span>
+  <span>Have more questions? <a href="#">Reach your PM →</a></span>
+</footer>
+
+<script>
+// READING PROGRESS
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrollTop = doc.scrollTop || document.body.scrollTop;
+  const scrollHeight = doc.scrollHeight - doc.clientHeight;
+  const pct = (scrollTop / scrollHeight) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+// (journey stepper is static — no JS needed)
+// JOURNEY STEPS
+function selectStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('jtab' + i).classList.toggle('active', i === n);
+    document.getElementById('jpanel' + i).classList.toggle('active', i === n);
+  });
+}
+
+// ELIGIBILITY — 3 options, progressive messages
+const eligState = { 1: false, 2: false, 3: false };
+
+function tickElig(num) {
+  eligState[num] = !eligState[num];
+  const el = document.getElementById('ec' + num);
+  el.classList.toggle('done', eligState[num]);
+
+  const c1 = eligState[1], c2 = eligState[2], c3 = eligState[3];
+
+  // Hide all statuses first
+  document.getElementById('eligStatus1').style.display = 'none';
+  document.getElementById('eligStatus2').style.display = 'none';
+
+  if (c1 && c2 && c3) {
+    // All 3 checked → career assistance unlocked
+    document.getElementById('eligStatus2').style.display = 'flex';
+  } else if (c1 && c2) {
+    // First two checked → capstone eligible
+    document.getElementById('eligStatus1').style.display = 'flex';
+  }
+  // 0 or 1 checked → nothing shows
+}
+
+// SERVICE CARDS
+function toggleService(card) {
+  const isActive = card.classList.contains('active');
+  document.querySelectorAll('.service-card').forEach(c => c.classList.remove('active'));
+  if (!isActive) card.classList.add('active');
+}
+
+// TABS
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tabId).classList.add('active');
+}
+
+// QUIZ
+const questions = [
+  {
+    q: "When does career assistance begin at Airtribe?",
+    opts: ["From Day 1 of the course", "After completing all assignments", "After completing the course and submitting the Capstone project", "On a fixed date each quarter"],
+    ans: 2,
+    correct: "That's right! Career assistance kicks in once you've upskilled — after completing the course and clearing your Capstone.",
+    wrong: "Not quite. Career assistance begins after you've completed the full course and submitted your Capstone project — there's no fixed date, it's triggered by your progress."
+  },
+  {
+    q: "What is the minimum Capstone score needed to be eligible for career assistance?",
+    opts: ["50%", "60%", "70%", "80%"],
+    ans: 2,
+    correct: "Correct! You need to score at least 70% on your Capstone to unlock career assistance.",
+    wrong: "Not quite — the minimum threshold is 70%. Anything below that and career assistance eligibility won't be triggered."
+  },
+  {
+    q: "What attendance percentage is required to be eligible for the Capstone project?",
+    opts: ["75%", "80%", "85%", "90%"],
+    ans: 3,
+    correct: "Correct — 90%+ attendance is required throughout the course to be eligible for the Capstone.",
+    wrong: "Not quite. You need 90%+ attendance to be eligible for the Capstone project. Keep a close eye on this throughout the course."
+  },
+  {
+    q: "What happens if you get shortlisted for an interview DURING the course?",
+    opts: ["You have to wait until course completion for any help", "You can reach out to your Program Manager for a mock interview", "You are automatically disqualified from career assistance", "You must book a session with HR directly"],
+    ans: 1,
+    correct: "Yes! Reach out to your PM the moment you get shortlisted — they'll help you prep with a mock interview even mid-course.",
+    wrong: "Actually, you don't have to wait. Reach out to your Program Manager right away — they'll help you prepare with a mock interview even if you're still mid-course."
+  },
+  {
+    q: "What type of companies are posted in the Tech Opportunities channel?",
+    opts: ["Any company from a job board", "Only government sector companies", "Airtribe partner companies looking to hire in bulk", "Startups only"],
+    ans: 2,
+    correct: "Spot on! These are Airtribe partner companies that want to hire from our learner community in volume.",
+    wrong: "Not quite — these are Airtribe partner companies specifically tied up with us to hire from our learner community in bulk. Not generic job board listings."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNext').style.display = 'none';
+  document.getElementById('qProgress').textContent = `${currentQ + 1} of ${questions.length}`;
+  answered = false;
+
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i);
+    optsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.disabled = true);
+  const isCorrect = idx === q.ans;
+  btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) btns[q.ans].classList.add('correct');
+  if (isCorrect) score++;
+  const fb = document.getElementById('quizFeedback');
+  fb.textContent = isCorrect ? q.correct : q.wrong;
+  fb.style.color = isCorrect ? 'var(--green)' : 'var(--accent3)';
+  document.getElementById('quizNext').style.display = 'inline-block';
+  if (currentQ === questions.length - 1) {
+    document.getElementById('quizNext').textContent = 'See Results →';
+  }
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizBody').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  document.getElementById('quizScore').textContent = `${score}/${questions.length}`;
+  const msgs = ["Keep reviewing — you've got this!", "Good effort! Read through once more.", "Solid understanding!", "Great job! Almost perfect.", "Perfect score! You're ready. 🎉"];
+  document.getElementById('quizResultMsg').textContent = msgs[score - 1] || msgs[0];
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
