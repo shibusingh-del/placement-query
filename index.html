@@ -4,20 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Placement Related Queries — Airtribe</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --bg: #0d0f14;
-    --surface: #13161e;
-    --surface2: #1a1e2a;
-    --border: #252a38;
-    --accent: #f0c060;
-    --accent2: #5eead4;
-    --accent3: #f87171;
-    --text: #e8eaf0;
-    --muted: #6b7280;
-    --green: #4ade80;
-    --blue: #60a5fa;
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --surface2: #f0f0ec;
+    --border: #e2e2dc;
+    --accent: #6835FB;
+    --accent2: #54F9DA;
+    --accent2-text: #007a63;
+    --accent3: #FC4917;
+    --text: #161616;
+    --muted: #6b6b6b;
+    --green: #007a63;
+    --yellow: #F5F76B;
+    --pink: #F42479;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,17 +33,6 @@
     overflow-x: hidden;
   }
 
-  /* Grain overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.4;
-  }
-
   /* NAV */
   .topnav {
     padding: 18px 40px;
@@ -53,7 +44,7 @@
     gap: 8px;
     position: sticky;
     top: 0;
-    background: rgba(13,15,20,0.92);
+    background: rgba(247,247,245,0.92);
     backdrop-filter: blur(12px);
     z-index: 100;
   }
@@ -71,8 +62,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(240,192,96,0.12);
-    border: 1px solid rgba(240,192,96,0.3);
+    background: rgba(104,53,251,0.08);
+    border: 1px solid rgba(104,53,251,0.25);
     color: var(--accent);
     font-size: 12px;
     font-weight: 600;
@@ -85,7 +76,7 @@
   .hero-tag::before { content: '✦'; font-size: 10px; }
 
   h1 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Libre Caslon Text', serif;
     font-size: clamp(42px, 6vw, 64px);
     font-weight: 900;
     line-height: 1.05;
@@ -153,7 +144,7 @@
   }
   .toc-list li a:hover { color: var(--accent); }
   .toc-num {
-    font-family: 'Fraunces', serif;
+    font-family: 'Libre Caslon Text', serif;
     font-style: italic;
     color: var(--accent);
     font-size: 13px;
@@ -183,7 +174,7 @@
     margin-bottom: 20px;
   }
   .section-num {
-    font-family: 'Fraunces', serif;
+    font-family: 'Libre Caslon Text', serif;
     font-style: italic;
     font-size: 13px;
     color: var(--accent);
@@ -197,7 +188,7 @@
   }
 
   h2 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Libre Caslon Text', serif;
     font-size: clamp(26px, 4vw, 36px);
     font-weight: 600;
     line-height: 1.2;
@@ -205,7 +196,7 @@
     letter-spacing: -0.01em;
   }
 
-  p { color: #c5c8d4; margin-bottom: 16px; }
+  p { color: #3a3a3a; margin-bottom: 16px; }
 
   /* CALLOUT BOXES */
   .callout {
@@ -215,18 +206,18 @@
     position: relative;
   }
   .callout-key {
-    background: rgba(240,192,96,0.07);
-    border: 1px solid rgba(240,192,96,0.2);
+    background: rgba(104,53,251,0.05);
+    border: 1px solid rgba(104,53,251,0.18);
     border-left: 3px solid var(--accent);
   }
   .callout-tip {
-    background: rgba(94,234,212,0.07);
-    border: 1px solid rgba(94,234,212,0.2);
-    border-left: 3px solid var(--accent2);
+    background: rgba(84,249,218,0.12);
+    border: 1px solid rgba(84,249,218,0.35);
+    border-left: 3px solid var(--accent2-text);
   }
   .callout-warn {
-    background: rgba(248,113,113,0.07);
-    border: 1px solid rgba(248,113,113,0.2);
+    background: rgba(252,73,23,0.06);
+    border: 1px solid rgba(252,73,23,0.2);
     border-left: 3px solid var(--accent3);
   }
   .callout-label {
@@ -237,9 +228,9 @@
     margin-bottom: 8px;
   }
   .callout-key .callout-label { color: var(--accent); }
-  .callout-tip .callout-label { color: var(--accent2); }
+  .callout-tip .callout-label { color: var(--accent2-text); }
   .callout-warn .callout-label { color: var(--accent3); }
-  .callout p { color: #b0b4c0; margin: 0; font-size: 15px; line-height: 1.65; }
+  .callout p { color: #3a3a3a; margin: 0; font-size: 15px; line-height: 1.65; }
 
   /* ELIGIBILITY FLOW */
   .elig-flow { margin: 28px 0; }
@@ -256,9 +247,9 @@
     transition: all 0.25s;
     user-select: none;
   }
-  .elig-crit:hover { border-color: rgba(240,192,96,0.4); background: rgba(240,192,96,0.04); }
-  .elig-crit.done { border-color: rgba(74,222,128,0.35); background: rgba(74,222,128,0.06); }
-  .elig-crit.done .elig-check { background: var(--green); border-color: var(--green); }
+  .elig-crit:hover { border-color: rgba(104,53,251,0.4); background: rgba(104,53,251,0.04); }
+  .elig-crit.done { border-color: rgba(104,53,251,0.4); background: rgba(104,53,251,0.04); }
+  .elig-crit.done .elig-check { background: var(--accent); border-color: var(--accent); }
   .elig-crit.done .elig-check::after { opacity: 1; }
 
   .elig-check {
@@ -269,7 +260,7 @@
     display: flex; align-items: center; justify-content: center;
     transition: all 0.25s;
   }
-  .elig-check::after { content: '✓'; color: #0d0f14; font-size: 12px; font-weight: 700; opacity: 0; transition: opacity 0.2s; }
+  .elig-check::after { content: '✓'; color: #ffffff; font-size: 12px; font-weight: 700; opacity: 0; transition: opacity 0.2s; }
 
   .elig-crit-text strong { color: var(--text); display: block; font-size: 15px; }
   .elig-crit-text span { color: var(--muted); font-size: 13px; }
@@ -284,18 +275,18 @@
     animation: fadeSlideUp 0.35s ease;
   }
   .elig-status-mid {
-    background: rgba(94,234,212,0.07);
-    border: 1px solid rgba(94,234,212,0.25);
+    background: rgba(84,249,218,0.12);
+    border: 1px solid rgba(84,249,218,0.4);
   }
   .elig-status-full {
-    background: rgba(240,192,96,0.08);
-    border: 1px solid rgba(240,192,96,0.3);
+    background: rgba(104,53,251,0.06);
+    border: 1px solid rgba(104,53,251,0.25);
   }
   .elig-status-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
   .elig-status-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--text); }
-  .elig-status-mid .elig-status-title { color: var(--accent2); }
+  .elig-status-mid .elig-status-title { color: var(--accent2-text); }
   .elig-status-full .elig-status-title { color: var(--accent); }
-  .elig-status-sub { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .elig-status-sub { font-size: 14px; color: #4a4a4a; line-height: 1.55; }
 
   @keyframes fadeSlideUp {
     from { opacity: 0; transform: translateY(8px); }
@@ -323,10 +314,10 @@
     border-right: 1px solid var(--border);
   }
   .journey-tab:last-child { border-right: none; }
-  .journey-tab:hover { background: rgba(240,192,96,0.03); }
-  .journey-tab.active { background: rgba(240,192,96,0.05); }
+  .journey-tab:hover { background: rgba(104,53,251,0.03); }
+  .journey-tab.active { background: rgba(104,53,251,0.04); }
   .jtab-num {
-    font-family: 'Fraunces', serif;
+    font-family: 'Libre Caslon Text', serif;
     font-style: italic;
     font-size: 11px;
     color: var(--muted);
@@ -361,13 +352,13 @@
   .journey-panel.active { display: flex; }
   .jp-icon { font-size: 32px; flex-shrink: 0; margin-top: 2px; }
   .jp-title {
-    font-family: 'Fraunces', serif;
+    font-family: 'Libre Caslon Text', serif;
     font-size: 20px;
     font-weight: 600;
     margin-bottom: 10px;
     color: var(--text);
   }
-  .jp-desc { font-size: 15px; color: #9ca3af; line-height: 1.65; margin-bottom: 18px; }
+  .jp-desc { font-size: 15px; color: #4a4a4a; line-height: 1.65; margin-bottom: 18px; }
   .jp-next {
     font-size: 13px;
     font-weight: 600;
@@ -408,12 +399,12 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at top left, var(--card-glow, rgba(240,192,96,0.08)), transparent 65%);
+    background: radial-gradient(circle at top left, var(--card-glow, rgba(104,53,251,0.08)), transparent 65%);
     opacity: 0;
     transition: opacity 0.3s;
   }
   .service-card:hover::before { opacity: 1; }
-  .service-card:hover { border-color: rgba(240,192,96,0.35); transform: translateY(-2px); }
+  .service-card:hover { border-color: rgba(104,53,251,0.35); transform: translateY(-2px); }
   .service-card.active { border-color: var(--accent); }
   .service-icon { font-size: 26px; margin-bottom: 12px; }
   .service-name { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
@@ -423,7 +414,7 @@
     overflow: hidden;
     transition: max-height 0.4s ease, padding 0.3s;
     font-size: 14px;
-    color: #9ca3af;
+    color: #5a5a5a;
     line-height: 1.6;
   }
   .service-card.active .service-detail { max-height: 120px; padding-top: 12px; }
@@ -454,7 +445,7 @@
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
   }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(240,192,96,0.04); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(104,53,251,0.04); }
   .tab-content { display: none; padding: 28px; }
   .tab-content.active { display: block; }
   .tab-content h4 { font-size: 16px; font-weight: 600; margin-bottom: 14px; color: var(--text); }
@@ -464,10 +455,10 @@
     align-items: flex-start;
     gap: 10px;
     font-size: 14px;
-    color: #9ca3af;
+    color: #4a4a4a;
     line-height: 1.55;
   }
-  .tab-content ul li::before { content: '→'; color: var(--accent2); flex-shrink: 0; margin-top: 1px; }
+  .tab-content ul li::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
 
   /* TECH OPPS */
   .opps-card {
@@ -487,14 +478,14 @@
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    background: rgba(94,234,212,0.12);
-    border: 1px solid rgba(94,234,212,0.25);
+    background: rgba(84,249,218,0.12);
+    border: 1px solid rgba(84,249,218,0.3);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 20px;
   }
-  .opps-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+  .opps-title { font-family: 'Libre Caslon Text', serif; font-size: 20px; font-weight: 600; }
   .opps-sub { font-size: 13px; color: var(--muted); }
   .channels-list { display: flex; flex-direction: column; gap: 10px; }
   .channel-item {
@@ -514,8 +505,8 @@
     font-weight: 600;
     letter-spacing: 0.05em;
   }
-  .badge-live { background: rgba(74,222,128,0.15); color: var(--green); }
-  .badge-wa { background: rgba(94,234,212,0.15); color: var(--accent2); }
+  .badge-live { background: rgba(84,249,218,0.2); color: var(--accent2-text); border: 1px solid rgba(84,249,218,0.5); }
+  .badge-wa { background: rgba(84,249,218,0.2); color: var(--accent2-text); border: 1px solid rgba(84,249,218,0.5); }
 
   /* QUIZ */
   .quiz-wrap {
@@ -526,7 +517,7 @@
     margin: 32px 0;
   }
   .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-  .quiz-header h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+  .quiz-header h3 { font-family: 'Libre Caslon Text', serif; font-size: 20px; font-weight: 600; }
   .quiz-progress { font-size: 13px; color: var(--muted); }
   .quiz-q { font-size: 16px; font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
   .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
@@ -543,8 +534,8 @@
     transition: all 0.2s;
   }
   .quiz-opt:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-  .quiz-opt.correct { border-color: var(--green); background: rgba(74,222,128,0.1); color: var(--green); }
-  .quiz-opt.wrong { border-color: var(--accent3); background: rgba(248,113,113,0.1); color: var(--accent3); }
+  .quiz-opt.correct { border-color: var(--accent2-text); background: rgba(84,249,218,0.12); color: var(--accent2-text); }
+  .quiz-opt.wrong { border-color: var(--accent3); background: rgba(252,73,23,0.06); color: var(--accent3); }
   .quiz-opt:disabled { cursor: default; }
   .quiz-feedback {
     font-size: 14px;
@@ -569,7 +560,7 @@
   .quiz-next:hover { opacity: 0.85; }
   .quiz-result { text-align: center; padding: 20px 0; }
   .quiz-score {
-    font-family: 'Fraunces', serif;
+    font-family: 'Libre Caslon Text', serif;
     font-size: 52px;
     font-weight: 900;
     color: var(--accent);
@@ -618,7 +609,7 @@
     background: var(--accent);
     z-index: 200;
     transition: width 0.1s;
-    box-shadow: 0 0 8px rgba(240,192,96,0.6);
+    box-shadow: 0 0 8px rgba(104,53,251,0.5);
   }
 </style>
 </head>
@@ -642,8 +633,6 @@
     <span>📖 ~5 min read</span>
     <div class="dot"></div>
     <span>5 sections</span>
-    <div class="dot"></div>
-    <span>Interactive quiz included</span>
   </div>
 </header>
 
@@ -656,7 +645,7 @@
       <li><a href="#services"><span class="toc-num">III.</span> What's Included?</a></li>
       <li><a href="#timing"><span class="toc-num">IV.</span> During vs. After Course</a></li>
       <li><a href="#opps"><span class="toc-num">V.</span> Tech Opportunities</a></li>
-      <li><a href="#quiz"><span class="toc-num">VI.</span> Quick Check</a></li>
+
     </ul>
   </div>
 </div>
@@ -722,7 +711,7 @@
         <div class="jp-body">
           <div class="jp-title">Career Assistance Begins</div>
           <div class="jp-desc">Once you've upskilled and cleared your Capstone with 70%+, the full placement support kicks in — <strong>resume optimization, LinkedIn profile review, and mock interviews</strong>. No fixed date, no waiting. It starts when you're ready.</div>
-          <div class="jp-next" style="color: var(--green); cursor:default;">🎉 You're placement-ready</div>
+          <div class="jp-next" style="color: var(--accent2-text); cursor:default;">🎉 You're placement-ready</div>
         </div>
       </div>
     </div>
@@ -798,7 +787,7 @@
     <p>Click each service to learn more:</p>
 
     <div class="services-grid">
-      <div class="service-card" onclick="toggleService(this)" style="--card-glow: rgba(240,192,96,0.1);">
+      <div class="service-card" onclick="toggleService(this)" style="--card-glow: rgba(104,53,251,0.08);">
         <div class="service-icon">📄</div>
         <div class="service-name">Resume Optimization</div>
         <div class="service-short">First step · Get noticed</div>
@@ -850,7 +839,7 @@
           <li>If you're shortlisted for an interview, reach out to your Program Manager — they'll help you prep with a mock interview</li>
           <li>Book 1:1 mentor sessions at any time for personalised resume feedback</li>
           <li>Access tech opportunity postings in the #tech-opportunities channel and WhatsApp groups</li>
-          <li>Live cohort job alerts — partner companies looking to hire in bulk share their openings directly with active cohorts</li>
+
         </ul>
       </div>
       <div class="tab-content" id="tab-after">
@@ -860,7 +849,7 @@
           <li>LinkedIn profile overhaul — headline, summary, projects, skills</li>
           <li>Structured mock interviews with detailed feedback and coaching</li>
           <li>Continued access to job postings via tech opportunities channels</li>
-          <li>Program Manager support for any offer letter or joining queries</li>
+          <li>Exclusive mentor support for any offer letter or joining queries — salary negotiation, technical rounds, and more</li>
         </ul>
       </div>
     </div>
@@ -903,10 +892,8 @@
 
     <div class="callout callout-key">
       <div class="callout-label">What kind of companies?</div>
-      <p>These are <strong>Airtribe partner companies</strong> — organizations tied up with us specifically to hire from our learner community in bulk. These aren't generic job board listings. They come to us because they trust the quality of our learners.</p>
+      <p>Companies that are actively looking to hire and have reached out to Airtribe to find the right talent. These are curated opportunities — not generic job board listings.</p>
     </div>
-
-    <p>Job postings are shared with <strong>all live cohorts</strong> — so keep an eye on your channels and act quickly when something relevant comes up.</p>
 
     <div class="callout callout-tip">
       <div class="callout-label">Keep an eye on your channels</div>
@@ -914,39 +901,17 @@
     </div>
   </section>
 
-  <!-- SECTION VI - QUIZ -->
-  <section class="section" id="quiz">
-    <div class="section-label">
-      <span class="section-num">VI</span>
-      <div class="section-line"></div>
-    </div>
-    <h2>Quick Check</h2>
-    <p>Let's see how much you've absorbed. Five quick questions — no pressure.</p>
 
-    <div class="quiz-wrap">
-      <div class="quiz-header">
-        <h3>Article Recap</h3>
-        <span class="quiz-progress" id="qProgress">1 of 5</span>
-      </div>
-      <div id="quizBody">
-        <div class="quiz-q" id="quizQ"></div>
-        <div class="quiz-options" id="quizOpts"></div>
-        <div class="quiz-feedback" id="quizFeedback"></div>
-        <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Next Question →</button>
-      </div>
-      <div id="quizResult" class="quiz-result" style="display:none;">
-        <div class="quiz-score" id="quizScore"></div>
-        <p id="quizResultMsg"></p>
-        <button class="quiz-restart" onclick="restartQuiz()">↩ Try Again</button>
-      </div>
-    </div>
-  </section>
 
 </main>
 
 <footer class="footer">
   <span>Airtribe Career Assistance Guide</span>
-  <span>Have more questions? <a href="#">Reach your PM →</a></span>
+  <span>
+  Have more questions? 
+  <a href="https://wa.me/916364051303" target="_blank">Reach your PM (Shibu) →</a> | 
+  <a href="https://wa.me/918867063335" target="_blank">Reach your PM (Srinidhi) →</a>
+  </span>
 </footer>
 
 <script>
@@ -1087,7 +1052,7 @@ function selectAnswer(idx) {
   if (isCorrect) score++;
   const fb = document.getElementById('quizFeedback');
   fb.textContent = isCorrect ? q.correct : q.wrong;
-  fb.style.color = isCorrect ? 'var(--green)' : 'var(--accent3)';
+  fb.style.color = isCorrect ? 'var(--accent2-text)' : 'var(--accent3)';
   document.getElementById('quizNext').style.display = 'inline-block';
   if (currentQ === questions.length - 1) {
     document.getElementById('quizNext').textContent = 'See Results →';
