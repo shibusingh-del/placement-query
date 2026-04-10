@@ -508,79 +508,158 @@
   .badge-live { background: rgba(84,249,218,0.2); color: var(--accent2-text); border: 1px solid rgba(84,249,218,0.5); }
   .badge-wa { background: rgba(84,249,218,0.2); color: var(--accent2-text); border: 1px solid rgba(84,249,218,0.5); }
 
-  /* QUIZ */
-  .quiz-wrap {
+  /* PLACEMENT POOL — SECTION VI */
+  .pool-intro-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 32px;
+    padding: 28px 32px;
+    margin: 28px 0;
+  }
+  .pool-intro-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .pool-intro-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(104,53,251,0.07);
+    border: 1px solid rgba(104,53,251,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .pool-intro-title { font-family: 'Libre Caslon Text', serif; font-size: 20px; font-weight: 600; color: var(--text); }
+  .pool-intro-sub { font-size: 13px; color: var(--muted); }
+  .pool-intro-card p { color: #4a4a4a; font-size: 15px; margin: 0; line-height: 1.65; }
+
+  .ways-grid { display: flex; flex-direction: column; gap: 14px; margin: 28px 0; }
+  .way-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s;
+    cursor: pointer;
+  }
+  .way-card:hover { border-color: rgba(104,53,251,0.35); }
+  .way-card.open { border-color: rgba(104,53,251,0.4); }
+  .way-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+  }
+  .way-num {
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--accent);
+    opacity: 0.5;
+    min-width: 28px;
+    line-height: 1;
+  }
+  .way-title { font-weight: 600; font-size: 15px; color: var(--text); flex: 1; }
+  .way-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .tag-match { background: rgba(104,53,251,0.08); color: var(--accent); border: 1px solid rgba(104,53,251,0.2); }
+  .tag-direct { background: rgba(84,249,218,0.15); color: var(--accent2-text); border: 1px solid rgba(84,249,218,0.4); }
+  .tag-referral { background: rgba(245,247,107,0.25); color: #636500; border: 1px solid rgba(245,247,107,0.7); }
+  .tag-mock { background: rgba(252,73,23,0.07); color: var(--accent3); border: 1px solid rgba(252,73,23,0.2); }
+  .way-chevron { font-size: 12px; color: var(--muted); transition: transform 0.25s; flex-shrink: 0; }
+  .way-card.open .way-chevron { transform: rotate(180deg); }
+  .way-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .way-card.open .way-body { max-height: 200px; }
+  .way-body-inner {
+    margin: 0 22px;
+    padding: 16px 0 20px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: #4a4a4a;
+    line-height: 1.65;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
     margin: 32px 0;
   }
-  .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-  .quiz-header h3 { font-family: 'Libre Caslon Text', serif; font-size: 20px; font-weight: 600; }
-  .quiz-progress { font-size: 13px; color: var(--muted); }
-  .quiz-q { font-size: 16px; font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
-  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-  .quiz-opt {
+  .contact-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(84,249,218,0.12);
+    border: 1px solid rgba(84,249,218,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .contact-title { font-family: 'Libre Caslon Text', serif; font-size: 20px; font-weight: 600; color: var(--text); }
+  .contact-sub { font-size: 13px; color: var(--muted); }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     background: var(--surface2);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 13px 18px;
-    font-size: 14px;
-    cursor: pointer;
-    text-align: left;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.2s;
+    padding: 14px 18px;
   }
-  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-  .quiz-opt.correct { border-color: var(--accent2-text); background: rgba(84,249,218,0.12); color: var(--accent2-text); }
-  .quiz-opt.wrong { border-color: var(--accent3); background: rgba(252,73,23,0.06); color: var(--accent3); }
-  .quiz-opt:disabled { cursor: default; }
-  .quiz-feedback {
-    font-size: 14px;
-    min-height: 20px;
-    margin-bottom: 16px;
-    color: var(--muted);
-    font-style: italic;
-  }
-  .quiz-next {
-    background: var(--accent);
-    color: #0d0f14;
-    border: none;
-    padding: 11px 24px;
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
+  .contact-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(104,53,251,0.1);
+    border: 1px solid rgba(104,53,251,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
-    display: none;
-    transition: opacity 0.2s;
-  }
-  .quiz-next:hover { opacity: 0.85; }
-  .quiz-result { text-align: center; padding: 20px 0; }
-  .quiz-score {
-    font-family: 'Libre Caslon Text', serif;
-    font-size: 52px;
-    font-weight: 900;
     color: var(--accent);
-    line-height: 1;
-    margin-bottom: 8px;
+    flex-shrink: 0;
   }
-  .quiz-result p { color: var(--muted); font-size: 15px; }
-  .quiz-restart {
-    margin-top: 20px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    cursor: pointer;
-    transition: border-color 0.2s;
+  .contact-name { font-weight: 600; font-size: 15px; color: var(--text); }
+  .contact-role { font-size: 12px; color: var(--muted); }
+  .contact-link {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.2s;
+    white-space: nowrap;
   }
-  .quiz-restart:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link:hover { opacity: 0.7; }
+
+  @media(max-width:600px) {
+    .way-tag { display: none; }
+    .contact-row { flex-wrap: wrap; }
+  }
 
   /* DIVIDER */
   hr { border: none; border-top: 1px solid var(--border); margin: 60px 0; }
@@ -597,6 +676,8 @@
     align-items: center;
     font-size: 13px;
     color: var(--muted);
+    flex-wrap: wrap;
+    gap: 12px;
   }
   .footer a { color: var(--accent); text-decoration: none; }
 
@@ -630,9 +711,9 @@
   <h1>Placement<br/><em>Related Queries</em></h1>
   <p class="hero-sub">Everything you need to know about when it starts, how to be eligible, what happens, and how to make the most of your placement support.</p>
   <div class="hero-meta">
-    <span>📖 ~5 min read</span>
+    <span>📖 ~6 min read</span>
     <div class="dot"></div>
-    <span>5 sections</span>
+    <span>6 sections</span>
   </div>
 </header>
 
@@ -645,7 +726,7 @@
       <li><a href="#services"><span class="toc-num">III.</span> What's Included?</a></li>
       <li><a href="#timing"><span class="toc-num">IV.</span> During vs. After Course</a></li>
       <li><a href="#opps"><span class="toc-num">V.</span> Tech Opportunities</a></li>
-
+      <li><a href="#pool"><span class="toc-num">VI.</span> The Placement Pool</a></li>
     </ul>
   </div>
 </div>
@@ -670,7 +751,6 @@
     <p>Your journey to career assistance is built on one simple idea: <strong>upskill first, then we help you land.</strong> Click each step to explore:</p>
 
     <div class="journey-wrap">
-      <!-- Step indicators -->
       <div class="journey-tabs">
         <div class="journey-tab active" id="jtab1" onclick="selectStep(1)">
           <div class="jtab-num">01</div>
@@ -689,7 +769,6 @@
         </div>
       </div>
 
-      <!-- Detail panels -->
       <div class="journey-panel active" id="jpanel1">
         <div class="jp-icon">📚</div>
         <div class="jp-body">
@@ -702,7 +781,7 @@
         <div class="jp-icon">🏗️</div>
         <div class="jp-body">
           <div class="jp-title">Build & Submit Your Capstone</div>
-          <div class="jp-desc">The Capstone is your final, end-to-end project — built from everything you've learned. It's your proof of skill. Submit it, give it your best, and aim for <strong>70%+</strong>. That score is the key threshold that determines your career assistance eligibility.</div>
+          <div class="jp-desc">The Capstone is your final, end-to-end project — built from everything you've learned. It's your proof of skill. Submit it, give it your best. That score is the key threshold that determines your career assistance eligibility.</div>
           <div class="jp-next" onclick="selectStep(3)">Next: Career Assistance →</div>
         </div>
       </div>
@@ -710,7 +789,7 @@
         <div class="jp-icon">✦</div>
         <div class="jp-body">
           <div class="jp-title">Career Assistance Begins</div>
-          <div class="jp-desc">Once you've upskilled and cleared your Capstone with 70%+, the full placement support kicks in — <strong>resume optimization, LinkedIn profile review, and mock interviews</strong>. No fixed date, no waiting. It starts when you're ready.</div>
+          <div class="jp-desc">Once you've upskilled and submitted your Capstone, the full placement support kicks in — <strong>resume optimization, LinkedIn profile review, and mock interviews</strong>. No fixed date, no waiting. It starts when you're ready.</div>
           <div class="jp-next" style="color: var(--accent2-text); cursor:default;">🎉 You're placement-ready</div>
         </div>
       </div>
@@ -745,7 +824,7 @@
         <li class="elig-crit" id="ec3" onclick="tickElig(3)">
           <div class="elig-check"></div>
           <div class="elig-crit-text">
-            <strong>Capstone Project — 70%+ Score</strong>
+            <strong>Capstone Project</strong>
             <span>Submitted and scored above the threshold</span>
           </div>
         </li>
@@ -839,7 +918,6 @@
           <li>If you're shortlisted for an interview, reach out to your Program Manager — they'll help you prep with a mock interview</li>
           <li>Book 1:1 mentor sessions at any time for personalised resume feedback</li>
           <li>Access tech opportunity postings in the #tech-opportunities channel and WhatsApp groups</li>
-
         </ul>
       </div>
       <div class="tab-content" id="tab-after">
@@ -860,6 +938,7 @@
     </div>
   </section>
 
+  <!-- SECTION V -->
   <section class="section" id="opps">
     <div class="section-label">
       <span class="section-num">V</span>
@@ -901,16 +980,136 @@
     </div>
   </section>
 
+  <!-- SECTION VI -->
+  <section class="section" id="pool">
+    <div class="section-label">
+      <span class="section-num">VI</span>
+      <div class="section-line"></div>
+    </div>
+    <h2>The Placement Pool</h2>
+    <p>Once you clear the mock interviews conducted by Airtribe, you graduate into the <strong>Placement Pool</strong> — a curated group of job-ready learners actively supported by our Career Assistance team.</p>
+    <p>This is where active, hands-on placement work begins. The team works across multiple channels simultaneously to get your profile in front of the right companies.</p>
 
+    <div class="pool-intro-card">
+      <div class="pool-intro-header">
+        <div class="pool-intro-icon">✦</div>
+        <div>
+          <div class="pool-intro-title">What is the Placement Pool?</div>
+          <div class="pool-intro-sub">Post mock interview · Active placement support</div>
+        </div>
+      </div>
+      <p>The Placement Pool is a priority group managed by the Career Assistance team. Being in the pool means your profile is actively worked on — not just shared in a channel and forgotten. Every learner in the pool gets personalised, context-aware support based on their experience and target role.</p>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-label">Key Insight</div>
+      <p>Clearing the Airtribe mock interview is the gateway to the pool. From there, the team works on multiple fronts — simultaneously — to maximise your chances of landing the right opportunity.</p>
+    </div>
+
+    <p>Here's exactly how the Career Assistance team finds and creates opportunities for you once you're in the pool:</p>
+
+    <div class="ways-grid">
+      <div class="way-card open" id="w1" onclick="toggleWay('w1')">
+        <div class="way-header">
+          <div class="way-num">1</div>
+          <div class="way-title">Profile-matched job sourcing</div>
+          <span class="way-tag tag-match">Tailored</span>
+          <span class="way-chevron">▼</span>
+        </div>
+        <div class="way-body">
+          <div class="way-body-inner">Job profiles are sourced based on your years of experience and current CTC. The team doesn't send you generic listings — they actively look for roles that match where you are and where you want to go.</div>
+        </div>
+      </div>
+
+      <div class="way-card" id="w2" onclick="toggleWay('w2')">
+        <div class="way-header">
+          <div class="way-num">2</div>
+          <div class="way-title">JD-to-profile matching</div>
+          <span class="way-tag tag-match">Curated</span>
+          <span class="way-chevron">▼</span>
+        </div>
+        <div class="way-body">
+          <div class="way-body-inner">When a company shares a Job Description with us, your profile is evaluated against it. If it's a strong match, your profile is shared directly with the hiring team — no cold applications, no waiting in a generic queue.</div>
+        </div>
+      </div>
+
+      <div class="way-card" id="w3" onclick="toggleWay('w3')">
+        <div class="way-header">
+          <div class="way-num">3</div>
+          <div class="way-title">Pre-screened profiles shared directly</div>
+          <span class="way-tag tag-direct">Priority</span>
+          <span class="way-chevron">▼</span>
+        </div>
+        <div class="way-body">
+          <div class="way-body-inner">Companies sometimes approach us asking for pre-vetted candidates. Your profile, having cleared the Airtribe mock interview process, is eligible to be shared as a pre-screened, priority-pool candidate — giving you a head start before the role is even widely advertised.</div>
+        </div>
+      </div>
+
+      <div class="way-card" id="w4" onclick="toggleWay('w4')">
+        <div class="way-header">
+          <div class="way-num">4</div>
+          <div class="way-title">Referrals through our mentor network</div>
+          <span class="way-tag tag-referral">Network</span>
+          <span class="way-chevron">▼</span>
+        </div>
+        <div class="way-body">
+          <div class="way-body-inner">Our mentors are active professionals across the industry. When there's a fit, the team leverages these connections to get your profile referred internally — a referral carries significantly more weight than a direct application.</div>
+        </div>
+      </div>
+
+      <div class="way-card" id="w5" onclick="toggleWay('w5')">
+        <div class="way-header">
+          <div class="way-num">5</div>
+          <div class="way-title">Company-specific mock interviews</div>
+          <span class="way-tag tag-mock">Interview Prep</span>
+          <span class="way-chevron">▼</span>
+        </div>
+        <div class="way-body">
+          <div class="way-body-inner">When you get shortlisted for a specific company, the team arranges a targeted mock interview tailored to that company's interview process — format, question style, and technical focus. You go in practised, not just prepared.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-tip">
+      <div class="callout-label">What this means for you</div>
+      <p>Being in the pool isn't passive. The more your profile is polished — strong resume, optimised LinkedIn, cleared mocks — the more effectively the team can place you. Your effort and our support compound together.</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-header">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-title">Reach the Career Services Team</div>
+          <div class="contact-sub">For all placement pool queries and job opportunity support</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-avatar">PK</div>
+        <div>
+          <div class="contact-name">Priyanka</div>
+          <div class="contact-role">Career Services Team</div>
+        </div>
+        <a class="contact-link" href="https://wa.me/918792825798" target="_blank">WhatsApp →</a>
+      </div>
+      <div class="contact-row" style="margin-top: 10px;">
+        <div class="contact-avatar">SB</div>
+        <div>
+          <div class="contact-name">Shibu</div>
+          <div class="contact-role">Mock Interview Scheduling</div>
+        </div>
+        <a class="contact-link" href="https://wa.me/916364051303" target="_blank">WhatsApp →</a>
+      </div>
+    </div>
+  </section>
 
 </main>
 
 <footer class="footer">
   <span>Airtribe Career Assistance Guide</span>
   <span>
-  Have more questions? 
-  <a href="https://wa.me/916364051303" target="_blank">Reach your PM (Shibu) →</a> | 
-  <a href="https://wa.me/918867063335" target="_blank">Reach your PM (Srinidhi) →</a>
+    Have more questions?
+    <a href="https://wa.me/916364051303" target="_blank">Reach your PM (Shibu) →</a> |
+    <a href="https://wa.me/918867063335" target="_blank">Reach your PM (Srinidhi) →</a>
   </span>
 </footer>
 
@@ -930,7 +1129,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.08 });
 document.querySelectorAll('.section').forEach(s => observer.observe(s));
 
-// (journey stepper is static — no JS needed)
 // JOURNEY STEPS
 function selectStep(n) {
   [1,2,3].forEach(i => {
@@ -939,28 +1137,20 @@ function selectStep(n) {
   });
 }
 
-// ELIGIBILITY — 3 options, progressive messages
+// ELIGIBILITY
 const eligState = { 1: false, 2: false, 3: false };
-
 function tickElig(num) {
   eligState[num] = !eligState[num];
   const el = document.getElementById('ec' + num);
   el.classList.toggle('done', eligState[num]);
-
   const c1 = eligState[1], c2 = eligState[2], c3 = eligState[3];
-
-  // Hide all statuses first
   document.getElementById('eligStatus1').style.display = 'none';
   document.getElementById('eligStatus2').style.display = 'none';
-
   if (c1 && c2 && c3) {
-    // All 3 checked → career assistance unlocked
     document.getElementById('eligStatus2').style.display = 'flex';
   } else if (c1 && c2) {
-    // First two checked → capstone eligible
     document.getElementById('eligStatus1').style.display = 'flex';
   }
-  // 0 or 1 checked → nothing shows
 }
 
 // SERVICE CARDS
@@ -978,112 +1168,11 @@ function switchTab(btn, tabId) {
   document.getElementById('tab-' + tabId).classList.add('active');
 }
 
-// QUIZ
-const questions = [
-  {
-    q: "When does career assistance begin at Airtribe?",
-    opts: ["From Day 1 of the course", "After completing all assignments", "After completing the course and submitting the Capstone project", "On a fixed date each quarter"],
-    ans: 2,
-    correct: "That's right! Career assistance kicks in once you've upskilled — after completing the course and clearing your Capstone.",
-    wrong: "Not quite. Career assistance begins after you've completed the full course and submitted your Capstone project — there's no fixed date, it's triggered by your progress."
-  },
-  {
-    q: "What is the minimum Capstone score needed to be eligible for career assistance?",
-    opts: ["50%", "60%", "70%", "80%"],
-    ans: 2,
-    correct: "Correct! You need to score at least 70% on your Capstone to unlock career assistance.",
-    wrong: "Not quite — the minimum threshold is 70%. Anything below that and career assistance eligibility won't be triggered."
-  },
-  {
-    q: "What attendance percentage is required to be eligible for the Capstone project?",
-    opts: ["75%", "80%", "85%", "90%"],
-    ans: 3,
-    correct: "Correct — 90%+ attendance is required throughout the course to be eligible for the Capstone.",
-    wrong: "Not quite. You need 90%+ attendance to be eligible for the Capstone project. Keep a close eye on this throughout the course."
-  },
-  {
-    q: "What happens if you get shortlisted for an interview DURING the course?",
-    opts: ["You have to wait until course completion for any help", "You can reach out to your Program Manager for a mock interview", "You are automatically disqualified from career assistance", "You must book a session with HR directly"],
-    ans: 1,
-    correct: "Yes! Reach out to your PM the moment you get shortlisted — they'll help you prep with a mock interview even mid-course.",
-    wrong: "Actually, you don't have to wait. Reach out to your Program Manager right away — they'll help you prepare with a mock interview even if you're still mid-course."
-  },
-  {
-    q: "What type of companies are posted in the Tech Opportunities channel?",
-    opts: ["Any company from a job board", "Only government sector companies", "Airtribe partner companies looking to hire in bulk", "Startups only"],
-    ans: 2,
-    correct: "Spot on! These are Airtribe partner companies that want to hire from our learner community in volume.",
-    wrong: "Not quite — these are Airtribe partner companies specifically tied up with us to hire from our learner community in bulk. Not generic job board listings."
-  }
-];
-
-let currentQ = 0;
-let score = 0;
-let answered = false;
-
-function loadQuestion() {
-  const q = questions[currentQ];
-  document.getElementById('quizQ').textContent = q.q;
-  document.getElementById('quizFeedback').textContent = '';
-  document.getElementById('quizNext').style.display = 'none';
-  document.getElementById('qProgress').textContent = `${currentQ + 1} of ${questions.length}`;
-  answered = false;
-
-  const optsEl = document.getElementById('quizOpts');
-  optsEl.innerHTML = '';
-  q.opts.forEach((opt, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'quiz-opt';
-    btn.textContent = opt;
-    btn.onclick = () => selectAnswer(i);
-    optsEl.appendChild(btn);
-  });
+// PLACEMENT POOL ACCORDION
+function toggleWay(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
 }
-
-function selectAnswer(idx) {
-  if (answered) return;
-  answered = true;
-  const q = questions[currentQ];
-  const btns = document.querySelectorAll('.quiz-opt');
-  btns.forEach(b => b.disabled = true);
-  const isCorrect = idx === q.ans;
-  btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
-  if (!isCorrect) btns[q.ans].classList.add('correct');
-  if (isCorrect) score++;
-  const fb = document.getElementById('quizFeedback');
-  fb.textContent = isCorrect ? q.correct : q.wrong;
-  fb.style.color = isCorrect ? 'var(--accent2-text)' : 'var(--accent3)';
-  document.getElementById('quizNext').style.display = 'inline-block';
-  if (currentQ === questions.length - 1) {
-    document.getElementById('quizNext').textContent = 'See Results →';
-  }
-}
-
-function nextQuestion() {
-  currentQ++;
-  if (currentQ < questions.length) {
-    loadQuestion();
-  } else {
-    showResult();
-  }
-}
-
-function showResult() {
-  document.getElementById('quizBody').style.display = 'none';
-  document.getElementById('quizResult').style.display = 'block';
-  document.getElementById('quizScore').textContent = `${score}/${questions.length}`;
-  const msgs = ["Keep reviewing — you've got this!", "Good effort! Read through once more.", "Solid understanding!", "Great job! Almost perfect.", "Perfect score! You're ready. 🎉"];
-  document.getElementById('quizResultMsg').textContent = msgs[score - 1] || msgs[0];
-}
-
-function restartQuiz() {
-  currentQ = 0; score = 0; answered = false;
-  document.getElementById('quizBody').style.display = 'block';
-  document.getElementById('quizResult').style.display = 'none';
-  loadQuestion();
-}
-
-loadQuestion();
 </script>
 </body>
 </html>
